@@ -1052,3 +1052,402 @@
         font-size: 1rem !important;
     }
 }
+
+/* ========================================
+   GITHUB BROWSER MODAL - MOBILE OPTIMIZATION
+   Compact navbar, maximum space for project cards
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Modal full screen */
+    .github-browser-modal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 10000 !important;
+        background: rgba(0, 0, 0, 0.95) !important;
+        display: flex !important;
+        align-items: stretch !important;
+        padding: 0 !important;
+    }
+
+    .github-browser-content {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    /* Close button: compact, top-right corner */
+    .github-browser-modal .close-modal {
+        position: fixed !important;
+        top: 8px !important;
+        right: 8px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 0, 0, 0.15) !important;
+        border: 1px solid rgba(255, 0, 0, 0.4) !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+        font-size: 24px !important;
+        font-weight: 300 !important;
+        line-height: 1 !important;
+        z-index: 10001 !important;
+        cursor: pointer !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .github-browser-modal .close-modal:active {
+        background: rgba(255, 0, 0, 0.25) !important;
+        transform: scale(0.95) !important;
+    }
+
+    /* Header: compact navbar with icons */
+    .github-browser-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 999 !important;
+        width: 100% !important;
+        padding: 10px 12px !important;
+        background: linear-gradient(180deg, rgba(20, 0, 0, 0.9), rgba(10, 0, 0, 0.85)) !important;
+        border-bottom: 1px solid rgba(255, 0, 0, 0.25) !important;
+        backdrop-filter: blur(12px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    /* Repo info: compact, icon + title only */
+    .github-browser-header .repo-info {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding-right: 50px !important; /* Space for close button */
+    }
+
+    .github-browser-header .repo-info i {
+        font-size: 1.3rem !important;
+        color: #ffffff !important;
+        flex-shrink: 0 !important;
+    }
+
+    .github-browser-header .repo-info h2 {
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin: 0 !important;
+        line-height: 1.3 !important;
+        flex: 1 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    /* Path breadcrumb: compact */
+    .github-browser-header .repo-path {
+        font-size: 0.8rem !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 4px 0 !important;
+    }
+
+    .github-browser-header .repo-path::-webkit-scrollbar {
+        height: 2px !important;
+    }
+
+    /* Browser actions: icon-only tabs */
+    .github-browser-header .browser-actions {
+        display: flex !important;
+        gap: 6px !important;
+        padding: 0 !important;
+    }
+
+    .github-browser-header .github-action-btn {
+        flex: 1 !important;
+        min-height: 40px !important;
+        padding: 8px 10px !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .github-browser-header .github-action-btn[aria-selected="true"] {
+        background: linear-gradient(135deg, rgba(255, 0, 0, 0.25), rgba(255, 0, 0, 0.15)) !important;
+        border-color: rgba(255, 0, 0, 0.5) !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(255, 0, 0, 0.2) !important;
+    }
+
+    .github-browser-header .github-action-btn:active {
+        transform: scale(0.97) !important;
+    }
+
+    .github-browser-header .github-action-btn i {
+        font-size: 1rem !important;
+    }
+
+    /* Body: maximize space for cards */
+    .github-browser-body {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    /* File explorer: full space */
+    .file-explorer {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+    }
+
+    /* Explorer header: minimal */
+    .file-explorer .explorer-header {
+        padding: 10px 12px !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .file-explorer .explorer-header i {
+        font-size: 1rem !important;
+    }
+
+    /* Browser search: compact */
+    .browser-search {
+        padding: 10px 12px !important;
+        background: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .browser-search input {
+        width: 100% !important;
+        min-height: 40px !important;
+        padding: 10px 14px !important;
+        font-size: 0.9rem !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255, 0, 0, 0.25) !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        color: #ffffff !important;
+        outline: none !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .browser-search input::placeholder {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .browser-search input:focus {
+        border-color: rgba(255, 0, 0, 0.5) !important;
+        box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1) !important;
+    }
+
+    /* File tree: scrollable cards */
+    .file-tree {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    /* File/folder item: card-style */
+    .browser-item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 12px !important;
+        min-height: 56px !important;
+        background: linear-gradient(135deg, rgba(20, 0, 0, 0.4), rgba(10, 0, 0, 0.3)) !important;
+        border: 1px solid rgba(255, 0, 0, 0.2) !important;
+        border-radius: 10px !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .browser-item:active {
+        background: linear-gradient(135deg, rgba(40, 0, 0, 0.5), rgba(20, 0, 0, 0.4)) !important;
+        border-color: rgba(255, 0, 0, 0.4) !important;
+        transform: scale(0.98) !important;
+    }
+
+    .browser-item.folder {
+        border-color: rgba(255, 165, 0, 0.3) !important;
+    }
+
+    .browser-item.folder .item-icon i {
+        color: #ffa500 !important;
+    }
+
+    /* Item icon */
+    .item-icon {
+        flex-shrink: 0 !important;
+        width: 32px !important;
+        height: 32px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.3rem !important;
+        color: #ffffff !important;
+    }
+
+    /* Item info */
+    .item-info {
+        flex: 1 !important;
+        min-width: 0 !important;
+    }
+
+    .item-name {
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        color: #ffffff !important;
+        margin: 0 0 2px 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .item-meta {
+        font-size: 0.75rem !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    /* Item actions: icon buttons */
+    .item-actions {
+        display: flex !important;
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .item-action-btn {
+        width: 36px !important;
+        height: 36px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        border-radius: 6px !important;
+        color: #ffffff !important;
+        font-size: 0.9rem !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .item-action-btn:active {
+        background: rgba(255, 255, 255, 0.15) !important;
+        transform: scale(0.95) !important;
+    }
+
+    /* File viewer */
+    .file-viewer {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .viewer-header {
+        padding: 10px 12px !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .file-content {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 12px !important;
+    }
+
+    /* Loading/empty states */
+    .loading-state,
+    .empty-state,
+    .browser-error {
+        padding: 40px 20px !important;
+        text-align: center !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .loading-state i,
+    .empty-state i,
+    .browser-error i {
+        font-size: 2rem !important;
+        margin-bottom: 12px !important;
+        display: block !important;
+    }
+
+    .loading-state p,
+    .empty-state p,
+    .browser-error p {
+        font-size: 0.9rem !important;
+        margin: 8px 0 0 0 !important;
+    }
+
+    /* Breadcrumb path items clickable */
+    .repo-path .path-item {
+        display: inline-block !important;
+        padding: 2px 6px !important;
+        margin: 0 2px !important;
+        border-radius: 4px !important;
+        cursor: pointer !important;
+        transition: background 0.2s ease !important;
+    }
+
+    .repo-path .path-item:active {
+        background: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .repo-path .path-separator {
+        margin: 0 4px !important;
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+}
